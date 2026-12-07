@@ -25,6 +25,8 @@ Route::middleware(['dashboard.auth', 'dashboard.audit'])->group(function (): voi
     Route::middleware('dashboard.permission:sparepart_search')->group(function (): void {
         Route::get('/spareparts/search', [SparepartSearchController::class, 'index'])
             ->name('spareparts.search');
+        Route::get('/spareparts/suggestions', [SparepartSearchController::class, 'suggestions'])
+            ->name('spareparts.suggestions');
     });
 
     Route::middleware('dashboard.permission:security_users')->group(function (): void {
